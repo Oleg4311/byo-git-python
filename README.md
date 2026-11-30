@@ -80,7 +80,7 @@ python scripts/mutation_check.py                     # проверка тест
 python scripts/realworld_check.py путь/к/репозиторию # сверка с git на своих репозиториях
 ```
 
-Лицензия: MIT. Сделано с помощью Claude.
+Лицензия: MIT.
 
 ---
 
@@ -88,4 +88,4 @@ python scripts/realworld_check.py путь/к/репозиторию # свер�
 
 **byo-git-python** (`minigit`) is a zero-dependency Python implementation of git that reads and writes real git repositories: objects, loose and packed storage (OFS/REF deltas), index v2/v3, refs, `.gitignore`, a Myers diff with xdiff's change-compaction and indent heuristic, three-way text merge with conflict refinement, tree merges with conflict stages and virtual merge bases, fsck, local clone/fetch, and a CLI.
 
-Everything is checked against the real `git`: commit hashes are identical for the same inputs; `git fsck --strict` accepts our repositories; on 24 real repositories (and on `pallets/click`: 3416 commits, 16,030 objects in a delta-compressed pack) the full `git log` is byte-identical and trees match; our diff is byte-identical to `git diff` on curated cases and ~96-97% of random edits (always minimal, always accepted by `git apply`); three-way merge matches `git merge-file` on 99.9% of random triples and merge commits/conflict files/index stages match `git merge`; 17 manual mutations are all caught; 167 tests, `mypy --strict`. Honest limits: local transport only, packs are written without deltas, no rename detection, no stash/rebase/cherry-pick/gc/submodules, diff differs from git on repetitive inputs. MIT licensed. Built with Claude.
+Everything is checked against the real `git`: commit hashes are identical for the same inputs; `git fsck --strict` accepts our repositories; on 24 real repositories (and on `pallets/click`: 3416 commits, 16,030 objects in a delta-compressed pack) the full `git log` is byte-identical and trees match; our diff is byte-identical to `git diff` on curated cases and ~96-97% of random edits (always minimal, always accepted by `git apply`); three-way merge matches `git merge-file` on 99.9% of random triples and merge commits/conflict files/index stages match `git merge`; 17 manual mutations are all caught; 167 tests, `mypy --strict`. Honest limits: local transport only, packs are written without deltas, no rename detection, no stash/rebase/cherry-pick/gc/submodules, diff differs from git on repetitive inputs. MIT licensed.
